@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Direito Constitucional</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        .question-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f5f7fa;
+        }
+        
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: #3498db;
+        }
+        
+        .option.correct {
+            background-color: #e8f5e9;
+            border-color: #4caf50;
+        }
+        
+        .option.incorrect {
+            background-color: #ffebee;
+            border-color: #f44336;
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            background-color: #e0e0e0;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .option.selected .option-letter {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .option.correct .option-letter {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .option.incorrect .option-letter {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        
+        .score-percentage {
+            font-size: 3rem;
+            color: #3498db;
+            margin: 20px 0;
+        }
+        
+        .performance-message {
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+        
+        .topic-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .topic-stat {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px;
+            min-width: 200px;
+        }
+        
+        .topic-name {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .topic-score {
+            font-size: 1.5rem;
+            color: #3498db;
+        }
+        
+        .restart-btn {
+            background-color: #2ecc71;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        @media (max-width: 768px) {
+            .stats, .navigation {
+                flex-direction: column;
+            }
+            
+            .stat-item, button {
+                margin-bottom: 10px;
+            }
+            
+            .topic-stats {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Quiz de Direito Constitucional</h1>
+            <p class="subtitle">40 questões para testar seus conhecimentos para concursos</p>
+        </header>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="current-question">1</div>
+                <div class="stat-label">Questão</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="correct-count">0</div>
+                <div class="stat-label">Corretas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="incorrect-count">0</div>
+                <div class="stat-label">Incorretas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="remaining-count">40</div>
+                <div class="stat-label">Restantes</div>
+            </div>
+        </div>
+        
+        <div class="question-container">
+            <div class="question-number">Questão <span id="question-number">1</span> de 40</div>
+            <div class="question-text" id="question-text"></div>
+            
+            <div class="options" id="options-container"></div>
+            
+            <div class="explanation" id="explanation">
+                <div class="explanation-title">Explicação:</div>
+                <div id="explanation-text"></div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button id="prev-btn" disabled>Anterior</button>
+            <button id="next-btn">Próxima</button>
+            <button id="submit-btn" style="display: none;">Finalizar Quiz</button>
+        </div>
+        
+        <div class="results" id="results">
+            <h2>Resultado do Quiz</h2>
+            <div class="score">Você acertou <span id="final-correct">0</span> de 40 questões</div>
+            <div class="score-percentage" id="percentage">0%</div>
+            <div class="performance-message" id="performance-message"></div>
+            
+            <div class="topic-stats" id="topic-stats"></div>
+            
+            <button class="restart-btn" id="restart-btn">Refazer Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        // Banco de questões
+        const questions = [
+            {
+                id: 1,
+                text: "A respeito da formação constitucional do Brasil, assinale a alternativa correta:",
+                options: [
+                    "A) O Brasil já teve sete constituições, sendo a primeira outorgada em 1824.",
+                    "B) A Constituição de 1988 é a sétima do Brasil e a sexta da República.",
+                    "C) A Constituição de 1891 foi a primeira da República e estabeleceu o voto universal.",
+                    "D) A Emenda Constitucional n. 1/69 outorgou a Constituição de 1967."
+                ],
+                correct: 1,
+                explanation: "A Constituição de 1988 é a sétima do Brasil e a sexta da República, sendo precedida pelas de 1824, 1891, 1934, 1937, 1946 e 1967.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 2,
+                text: "Segundo a CF/88, são Poderes da União, independentes e harmônicos entre si:",
+                options: [
+                    "A) Executivo, Legislativo e Judiciário.",
+                    "B) Executivo, Legislativo, Judiciário e Ministério Público.",
+                    "C) Executivo, Legislativo, Judiciário e Defensoria Pública.",
+                    "D) Executivo, Legislativo e Judiciário, sendo o Ministério Público um deles."
+                ],
+                correct: 0,
+                explanation: "Conforme o art. 2º da CF/88, são Poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 3,
+                text: "Sobre os direitos fundamentais, é correto afirmar:",
+                options: [
+                    "A) Os direitos fundamentais possuem aplicação imediata.",
+                    "B) Os direitos fundamentais não se aplicam às relações privadas.",
+                    "C) Os direitos fundamentais podem ser suspensos em caso de estado de defesa.",
+                    "D) Os direitos fundamentais estão previstos apenas no art. 5º da CF/88."
+                ],
+                correct: 0,
+                explanation: "Conforme o §1º do art. 5º da CF/88, as normas definidoras dos direitos e garantias fundamentais têm aplicação imediata.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 4,
+                text: "O controle de constitucionalidade concentrado:",
+                options: [
+                    "A) É exercido por qualquer juiz ou tribunal.",
+                    "B) Só pode ser realizado perante o Supremo Tribunal Federal.",
+                    "C) Tem eficácia erga omnes e efeito vinculante.",
+                    "D) É utilizado apenas para leis federais."
+                ],
+                correct: 2,
+                explanation: "O controle concentrado de constitucionalidade, previsto no art. 102 da CF/88, tem eficácia erga omnes (para todos) e, quando decidido pelo STF, possui efeito vinculante em relação aos demais órgãos do Poder Judiciário e à administração pública.",
+                topic: "Controle de constitucionalidade"
+            },
+            {
+                id: 5,
+                text: "A Constituição de 1824 estabeleceu:",
+                options: [
+                    "A) O voto universal e direto.",
+                    "B) O Poder Moderador.",
+                    "C) A forma federativa de Estado.",
+                    "D) A tripartição rígida dos Poderes."
+                ],
+                correct: 1,
+                explanation: "A Constituição de 1824, outorgada por D. Pedro I, estabeleceu quatro Poderes: Executivo, Legislativo, Judiciário e o Poder Moderador, exercido pelo Imperador.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 6,
+                text: "São fundamentos da República Federativa do Brasil, EXCETO:",
+                options: [
+                    "A) A soberania.",
+                    "B) A cidadania.",
+                    "C) O pluralismo político.",
+                    "D) O voto direto e secreto."
+                ],
+                correct: 3,
+                explanation: "Conforme o art. 1º da CF/88, são fundamentos da República Federativa do Brasil: I - a soberania; II - a cidadania; III - a dignidade da pessoa humana; IV - os valores sociais do trabalho e da livre iniciativa; V - o pluralismo político. O voto direto e secreto é um direito político, não um fundamento da República.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 7,
+                text: "A respeito da eficácia horizontal dos direitos fundamentais, é correto afirmar:",
+                options: [
+                    "A) Não é reconhecida pelo ordenamento jurídico brasileiro.",
+                    "B) Aplica-se apenas aos direitos sociais.",
+                    "C) Refere-se à aplicação dos direitos fundamentais nas relações entre particulares.",
+                    "D) Está prevista expressamente no art. 5º, §2º da CF/88."
+                ],
+                correct: 2,
+                explanation: "A eficácia horizontal dos direitos fundamentais refere-se à aplicação desses direitos nas relações entre particulares, sendo reconhecida pela doutrina e jurisprudência, embora não esteja expressamente prevista na Constituição.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 8,
+                text: "A ação direta de inconstitucionalidade por omissão (ADO) tem por objetivo:",
+                options: [
+                    "A) Declarar a inconstitucionalidade de lei ou ato normativo.",
+                    "B) Reconhecer a inconstitucionalidade de norma anterior à CF/88.",
+                    "C) Verificar a inconstitucionalidade por arrastamento.",
+                    "D) Garantir o cumprimento de obrigação de fazer pelo Poder Público."
+                ],
+                correct: 3,
+                explanation: "A ADO tem por objetivo garantir o cumprimento de obrigação de fazer pelo Poder Público, visando a suprir a omissão legislativa ou administrativa inconstitucional.",
+                topic: "Controle de constitucionalidade"
+            },
+            {
+                id: 9,
+                text: "A Constituição de 1934 foi marcada por:",
+                options: [
+                    "A) Estabelecer o Estado Novo.",
+                    "B) Ser a primeira constituição social do Brasil.",
+                    "C) Consolidar a ditadura militar.",
+                    "D) Restabelecer o Poder Moderador."
+                ],
+                correct: 1,
+                explanation: "A Constituição de 1934 foi a primeira constituição social do Brasil, influenciada pela Constituição de Weimar, introduzindo direitos trabalhistas e intervenção estatal na economia.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 10,
+                text: "De acordo com a CF/88, todo o poder emana do povo, que o exerce:",
+                options: [
+                    "A) Por meio de representantes eleitos ou diretamente.",
+                    "B) Exclusivamente por meio de representantes eleitos.",
+                    "C) Por meio de plebiscitos e referendos.",
+                    "D) Por meio do voto direto e secreto."
+                ],
+                correct: 0,
+                explanation: "Conforme o parágrafo único do art. 1º da CF/88, todo o poder emana do povo, que o exerce por meio de representantes eleitos ou diretamente, nos termos desta Constituição.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 11,
+                text: "A reserva do possível, no âmbito dos direitos fundamentais, refere-se:",
+                options: [
+                    "A) À possibilidade de restrição de direitos em situações excepcionais.",
+                    "B) À limitação financeira do Estado para implementação de direitos sociais.",
+                    "C) À proteção máxima dos direitos individuais.",
+                    "D) À aplicação imediata dos direitos fundamentais."
+                ],
+                correct: 1,
+                explanation: "A reserva do possível é uma teoria que considera as limitações financeiras do Estado para a implementação de direitos sociais, exigindo a demonstração da disponibilidade orçamentária.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 12,
+                text: "A arguição de descumprimento de preceito fundamental (ADPF) tem por objetivo:",
+                options: [
+                    "A) Impedir lesão a preceito fundamental resultante de ato do Poder Público.",
+                    "B) Declarar a inconstitucionalidade de lei municipal.",
+                    "C) Anular ato administrativo ilegal.",
+                    "D) Garantir direito líquido e certo."
+                ],
+                correct: 0,
+                explanation: "Conforme a Lei 9.882/99, a ADPF tem por objetivo evitar ou reparar lesão a preceito fundamental, resultante de ato do Poder Público, e pode ser utilizada quando não houver outro meio eficaz de sanar a lesividade.",
+                topic: "Controle de constitucionalidade"
+            },
+            {
+                id: 13,
+                text: "A Constituição de 1937, conhecida como 'Polaca', foi outorgada por:",
+                options: [
+                    "A) Getúlio Vargas, inaugurando o Estado Novo.",
+                    "B) Jânio Quadros, durante sua breve presidência.",
+                    "C) Os militares, após o golpe de 1964.",
+                    "D) A junta militar provisória."
+                ],
+                correct: 0,
+                explanation: "A Constituição de 1937, apelidada de 'Polaca' por ter sido inspirada na Constituição autoritária da Polônia, foi outorgada por Getúlio Vargas, inaugurando o Estado Novo.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 14,
+                text: "A República Federativa do Brasil buscará a integração econômica, política, social e cultural dos povos da América Latina, visando à formação de uma comunidade latino-americana de nações. Este dispositivo está previsto:",
+                options: [
+                    "A) No art. 3º, como objetivo fundamental da República.",
+                    "B) No art. 4º, como princípio das relações internacionais.",
+                    "C) No art. 5º, como direito fundamental.",
+                    "D) No Ato das Disposições Constitucionais Transitórias."
+                ],
+                correct: 1,
+                explanation: "Conforme o art. 4º, parágrafo único, da CF/88, a República Federativa do Brasil buscará a integração econômica, política, social e cultural dos povos da América Latina, visando à formação de uma comunidade latino-americana de nações.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 15,
+                text: "O princípio da proporcionalidade, aplicado aos direitos fundamentais, compreende os seguintes subprincípios, EXCETO:",
+                options: [
+                    "A) Adequação.",
+                    "B) Necessidade.",
+                    "C) Proporcionalidade em sentido estrito.",
+                    "D) Razoabilidade."
+                ],
+                correct: 3,
+                explanation: "O princípio da proporcionalidade compreende os subprincípios da adequação (idoneidade), necessidade (exigibilidade) e proporcionalidade em sentido estrito. A razoabilidade é um princípio distinto, embora relacionado.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 16,
+                text: "A ação declaratória de constitucionalidade (ADC) tem como legitimados:",
+                options: [
+                    "A) Qualquer cidadão.",
+                    "B) Apenas o Procurador-Geral da República.",
+                    "C) Os mesmos da ação direta de inconstitucionalidade.",
+                    "D) Apenas os partidos políticos."
+                ],
+                correct: 2,
+                explanation: "Conforme o art. 103 da CF/88, os legitimados para propor a ADC são os mesmos da ADI, incluindo Presidente da República, Mesa do Senado, Mesa da Câmara, Governadores, Procurador-Geral da República, entre outros.",
+                topic: "Controle de constitucionalidade"
+            },
+            {
+                id: 17,
+                text: "A Constituição de 1946 restaurou:",
+                options: [
+                    "A) O regime monárquico.",
+                    "B) O Estado Novo.",
+                    "C) A democracia liberal.",
+                    "D) O parlamentarismo."
+                ],
+                correct: 2,
+                explanation: "A Constituição de 1946 restaurou a democracia liberal no Brasil, após o período do Estado Novo, mantendo porém avanços sociais da Constituição anterior.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 18,
+                text: "São objetivos fundamentais da República Federativa do Brasil, EXCETO:",
+                options: [
+                    "A) Construir uma sociedade livre, justa e solidária.",
+                    "B) Garantir o desenvolvimento nacional.",
+                    "C) Erradicar a pobreza e a marginalização.",
+                    "D) Estabelecer relação de dependência com organismos internacionais."
+                ],
+                correct: 3,
+                explanation: "Conforme o art. 3º da CF/88, são objetivos fundamentais da República Federativa do Brasil: I - construir uma sociedade livre, justa e solidária; II - garantir o desenvolvimento nacional; III - erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais; IV - promover o bem de todos, sem preconceitos de origem, raça, sexo, cor, idade e quaisquer outras formas de discriminação. A relação de dependência com organismos internacionais não é um objetivo, pelo contrário, a CF prega a independência nacional.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 19,
+                text: "A doutrina da aplicabilidade das normas constitucionais, desenvolvida por José Afonso da Silva, classifica as normas em:",
+                options: [
+                    "A) Normas programáticas, limitadas e amplas.",
+                    "B) Normas de eficácia plena, contida e limitada.",
+                    "C) Normas autoaplicáveis e heteroaplicáveis.",
+                    "D) Normas principiológicas e regulamentares."
+                ],
+                correct: 1,
+                explanation: "José Afonso da Silva classifica as normas constitucionais quanto à aplicabilidade em: normas de eficácia plena, contida e limitada.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 20,
+                text: "O controle de constitucionalidade difuso caracteriza-se por:",
+                options: [
+                    "A) Ser realizado apenas pelo STF.",
+                    "B) Ter eficácia erga omnes.",
+                    "C) Ser incidental ou de exceção.",
+                    "D) Ser preventivo."
+                ],
+                correct: 2,
+                explanation: "O controle difuso de constitucionalidade é incidental ou de exceção, pois a questão constitucional é analisada no contexto de um caso concreto, como preliminar de defesa.",
+                topic: "Controle de constitucionalidade"
+            },
+            {
+                id: 21,
+                text: "A Emenda Constitucional n. 1/69, durante o regime militar:",
+                options: [
+                    "A) Restabeleceu a democracia.",
+                    "B) Outorgou uma nova constituição.",
+                    "C) Alterou profundamente a Constituição de 1967.",
+                    "D) Revogou o AI-5."
+                ],
+                correct: 2,
+                explanation: "A Emenda Constitucional n. 1/69, editada durante o regime militar, alterou profundamente a Constituição de 1967, ampliando os poderes do Executivo e restringindo direitos individuais.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 22,
+                text: "A CF/88 adotou como forma de Estado:",
+                options: [
+                    "A) Estado unitário.",
+                    "B) Estado federal.",
+                    "C) Estado confederado.",
+                    "D) Estado regional."
+                ],
+                correct: 1,
+                explanation: "A CF/88 adotou a federação como forma de Estado, conforme se depreende do art. 1º, que denomina o Brasil 'República Federativa'.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 23,
+                text: "A teoria do núcleo essencial dos direitos fundamentais estabelece que:",
+                options: [
+                    "A) Os direitos fundamentais são absolutos.",
+                    "B) Há um conteúdo mínimo intangível dos direitos fundamentais.",
+                    "C) Os direitos fundamentais podem ser restringidos livremente.",
+                    "D) Apenas os direitos individuais possuem núcleo essencial."
+                ],
+                correct: 1,
+                explanation: "A teoria do núcleo essencial estabelece que há um conteúdo mínimo intangível dos direitos fundamentais que não pode ser suprimido por qualquer restrição.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 24,
+                text: "A representação interventiva é uma forma de controle de constitucionalidade:",
+                options: [
+                    "A) Difuso.",
+                    "B) Concentrado.",
+                    "C) Preventivo.",
+                    "D) Sucessivo."
+                ],
+                correct: 1,
+                explanation: "A representação interventiva, prevista no art. 36, III da CF/88, é uma forma de controle concentrado de constitucionalidade, exercido pelo Procurador-Geral da República perante o STF.",
+                topic: "Controle de constitucionalidade"
+            },
+            {
+                id: 25,
+                text: "A Constituição de 1967 foi elaborada durante:",
+                options: [
+                    "A) O Estado Novo.",
+                    "B) A redemocratização.",
+                    "C) O regime militar.",
+                    "D) O governo Juscelino Kubitschek."
+                ],
+                correct: 2,
+                explanation: "A Constituição de 1967 foi elaborada durante o regime militar iniciado em 1964, com o objetivo de institucionalizar o novo regime.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 26,
+                text: "São poderes da União, independentes e harmônicos entre si, o Legislativo, o Executivo e o Judiciário. Este princípio é conhecido como:",
+                options: [
+                    "A) Princípio da separação dos poderes.",
+                    "B) Princípio do federalismo.",
+                    "C) Princípio da soberania popular.",
+                    "D) Princípio da legalidade."
+                ],
+                correct: 0,
+                explanation: "O art. 2º da CF/88 estabelece o princípio da separação dos poderes, inspirado na teoria de Montesquieu, com a divisão em Legislativo, Executivo e Judiciário.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 27,
+                text: "A teoria da dupla dimensão dos direitos fundamentais, desenvolvida por Robert Alexy, distingue:",
+                options: [
+                    "A) Direitos individuais e coletivos.",
+                    "B) Direitos de defesa e direitos a prestações.",
+                    "C) Direitos civis e políticos.",
+                    "D) Direitos absolutos e relativos."
+                ],
+                correct: 1,
+                explanation: "Robert Alexy distingue os direitos fundamentais em direitos de defesa (negativos) e direitos a prestações (positivos), sendo esta a teoria da dupla dimensão.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 28,
+                text: "A súmula vinculante é um instrumento do controle de constitucionalidade que:",
+                options: [
+                    "A) Vincula apenas o STF.",
+                    "B) Vincula todos os órgãos do Poder Judiciário e da Administração Pública.",
+                    "C) Tem eficácia inter partes.",
+                    "D) Pode ser editada por qualquer tribunal."
+                ],
+                correct: 1,
+                explanation: "Conforme o art. 103-A da CF/88, a súmula vinculante, aprovada pelo STF, vincula os órgãos do Poder Judiciário e da Administração Pública direta e indireta.",
+                topic: "Controle de constitucionalidade"
+            },
+            {
+                id: 29,
+                text: "A Constituição de 1988 é conhecida como:",
+                options: [
+                    "A) Constituição Cidadã.",
+                    "B) Constituição da Redemocratização.",
+                    "C) Constituição Social.",
+                    "D) Constituição Liberal."
+                ],
+                correct: 0,
+                explanation: "A Constituição de 1988 é conhecida como 'Constituição Cidadã', denominação dada pelo relator da Assembleia Constituinte, deputado Ulysses Guimarães.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 30,
+                text: "O Brasil rege-se nas suas relações internacionais pelo princípio da:",
+                options: [
+                    "A) Não-intervenção.",
+                    "B) Submissão aos organismos internacionais.",
+                    "C) Prevalência dos direitos humanos.",
+                    "D) Primazia da solução militar de controvérsias."
+                ],
+                correct: 0,
+                explanation: "Conforme o art. 4º, III da CF/88, o Brasil rege-se nas suas relações internacionais pelo princípio da não-intervenção.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 31,
+                text: "A colisão de direitos fundamentais ocorre quando:",
+                options: [
+                    "A) Dois ou mais direitos fundamentais entram em conflito em um caso concreto.",
+                    "B) Um direito fundamental viola a Constituição.",
+                    "C) Há restrição ilegal a um direito fundamental.",
+                    "D) Um direito fundamental é exercido de forma absoluta."
+                ],
+                correct: 0,
+                explanation: "A colisão de direitos fundamentais ocorre quando dois ou mais direitos fundamentais entram em conflito em um caso concreto, exigindo ponderação para solucionar o conflito.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 32,
+                text: "O efeito vinculante das decisões do STF em controle concentrado aplica-se:",
+                options: [
+                    "A) Apenas aos órgãos do Poder Judiciário.",
+                    "B) Aos órgãos do Poder Judiciário e à Administração Pública.",
+                    "C) Apenas ao Congresso Nacional.",
+                    "D) A todos os Poderes da União."
+                ],
+                correct: 1,
+                explanation: "Conforme o art. 102, §2º da CF/88, as decisões definitivas de mérito proferidas pelo STF nas ações diretas de inconstitucionalidade e ações declaratórias de constitucionalidade produzirão eficácia contra todos e efeito vinculante relativamente aos demais órgãos do Poder Judiciário e à administração pública direta e indireta.",
+                topic: "Controle de constitucionalidade"
+            },
+            {
+                id: 33,
+                text: "A Constituição de 1824 vigorou por:",
+                options: [
+                    "A) 65 anos.",
+                    "B) 40 anos.",
+                    "C) 105 anos.",
+                    "D) 15 anos."
+                ],
+                correct: 0,
+                explanation: "A Constituição de 1824, outorgada por D. Pedro I, vigorou por 65 anos, de 1824 a 1889, sendo a constituição brasileira que durou mais tempo.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 34,
+                text: "A dignidade da pessoa humana é:",
+                options: [
+                    "A) Um direito social.",
+                    "B) Um direito individual.",
+                    "C) Um fundamento da República.",
+                    "D) Um objetivo fundamental."
+                ],
+                correct: 2,
+                explanation: "Conforme o art. 1º, III da CF/88, a dignidade da pessoa humana é um dos fundamentos da República Federativa do Brasil.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 35,
+                text: "A teoria da efetividade dos direitos fundamentais preocupa-se com:",
+                options: [
+                    "A) A aplicação concreta dos direitos fundamentais.",
+                    "B) A interpretação restritiva dos direitos fundamentais.",
+                    "C) A hierarquia entre os direitos fundamentais.",
+                    "D) A origem histórica dos direitos fundamentais."
+                ],
+                correct: 0,
+                explanation: "A teoria da efetividade preocupa-se com a aplicação concreta dos direitos fundamentais, buscando garantir que não sejam meras declarações formais, mas direitos realmente exercíveis.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 36,
+                text: "A inconstitucionalidade por ação ocorre quando:",
+                options: [
+                    "A) O Poder Público deixa de cumprir um dever constitucional.",
+                    "B) Há edição de norma contrária à Constituição.",
+                    "C) Há interpretação conforme a Constituição.",
+                    "D) O STF declara a constitucionalidade de uma lei."
+                ],
+                correct: 1,
+                explanation: "A inconstitucionalidade por ação ocorre quando há edição de norma ou prática de ato contrário à Constituição.",
+                topic: "Controle de constitucionalidade"
+            },
+            {
+                id: 37,
+                text: "A Constituição de 1891 estabeleceu:",
+                options: [
+                    "A) O voto censitário.",
+                    "B) O voto universal para homens e mulheres.",
+                    "C) O voto universal para homens alfabetizados.",
+                    "D) O voto indireto."
+                ],
+                correct: 2,
+                explanation: "A Constituição de 1891 estabeleceu o voto universal para homens alfabetizados, sendo excluídos analfabetos, mulheres e mendigos.",
+                topic: "Formação Constitucional do Brasil"
+            },
+            {
+                id: 38,
+                text: "A soberania é:",
+                options: [
+                    "A) Um objetivo fundamental da República.",
+                    "B) Um princípio das relações internacionais.",
+                    "C) Um fundamento da República.",
+                    "D) Uma garantia constitucional."
+                ],
+                correct: 2,
+                explanation: "Conforme o art. 1º, I da CF/88, a soberania é um dos fundamentos da República Federativa do Brasil.",
+                topic: "Princípios Fundamentais da CF/88"
+            },
+            {
+                id: 39,
+                text: "A máxima 'onde há uma direito, há uma remedy' relaciona-se com:",
+                options: [
+                    "A) A efetividade dos direitos fundamentais.",
+                    "B) A hierarquia dos direitos fundamentais.",
+                    "C) A historicidade dos direitos fundamentais.",
+                    "D) A universalidade dos direitos fundamentais."
+                ],
+                correct: 0,
+                explanation: "A máxima 'onde há um direito, há uma remedy' (onde há um direito, há uma reparação) relaciona-se com a efetividade dos direitos fundamentais, indicando que todo direito deve ter um mecanismo de proteção e reparação.",
+                topic: "Teoria geral dos direitos fundamentais"
+            },
+            {
+                id: 40,
+                text: "A arguição de descumprimento de preceito fundamental (ADPF) pode ser utilizada quando:",
+                options: [
+                    "A) Houver qualquer lesão a direito individual.",
+                    "B) Não houver outro meio eficaz de sanar a lesividade.",
+                    "C) Tratar-se de lei anterior à Constituição.",
+                    "D) For impetrado mandado de segurança."
+                ],
+                correct: 1,
+                explanation: "Conforme a Lei 9.882/99, a ADPF é cabível quando não houver outro meio eficaz de sanar a lesividade ao preceito fundamental.",
+                topic: "Controle de constitucionalidade"
+            }
+        ];
+
+        // Variáveis de estado do quiz
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+
+        // Elementos DOM
+        const questionNumberElement = document.getElementById('question-number');
+        const questionTextElement = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationElement = document.getElementById('explanation');
+        const explanationTextElement = document.getElementById('explanation-text');
+        const prevButton = document.getElementById('prev-btn');
+        const nextButton = document.getElementById('next-btn');
+        const submitButton = document.getElementById('submit-btn');
+        const resultsElement = document.getElementById('results');
+        const finalCorrectElement = document.getElementById('final-correct');
+        const percentageElement = document.getElementById('percentage');
+        const performanceMessageElement = document.getElementById('performance-message');
+        const topicStatsElement = document.getElementById('topic-stats');
+        const restartButton = document.getElementById('restart-btn');
+        const currentQuestionElement = document.getElementById('current-question');
+        const correctCountElement = document.getElementById('correct-count');
+        const incorrectCountElement = document.getElementById('incorrect-count');
+        const remainingCountElement = document.getElementById('remaining-count');
+
+        // Inicializar o quiz
+        function initQuiz() {
+            showQuestion(currentQuestionIndex);
+            updateStats();
+            
+            // Event listeners
+            prevButton.addEventListener('click', goToPreviousQuestion);
+            nextButton.addEventListener('click', goToNextQuestion);
+            submitButton.addEventListener('click', showResults);
+            restartButton.addEventListener('click', restartQuiz);
+        }
+
+        // Mostrar questão
+        function showQuestion(index) {
+            const question = questions[index];
+            
+            questionNumberElement.textContent = index + 1;
+            questionTextElement.textContent = question.text;
+            
+            // Limpar opções anteriores
+            optionsContainer.innerHTML = '';
+            
+            // Adicionar novas opções
+            question.options.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[index] === optionIndex) {
+                    optionElement.classList.add('selected');
+                }
+                
+                const optionLetter = document.createElement('div');
+                optionLetter.className = 'option-letter';
+                optionLetter.textContent = String.fromCharCode(65 + optionIndex); // A, B, C, D
+                
+                const optionText = document.createElement('div');
+                optionText.className = 'option-text';
+                optionText.textContent = option;
+                
+                optionElement.appendChild(optionLetter);
+                optionElement.appendChild(optionText);
+                
+                optionElement.addEventListener('click', () => selectOption(optionIndex));
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Mostrar/ocultar explicação
+            if (userAnswers[index] !== null) {
+                showExplanation(index);
+            } else {
+                explanationElement.style.display = 'none';
+            }
+            
+            // Atualizar estado dos botões
+            prevButton.disabled = index === 0;
+            
+            if (index === questions.length - 1) {
+                nextButton.style.display = 'none';
+                submitButton.style.display = 'inline-block';
+            } else {
+                nextButton.style.display = 'inline-block';
+                submitButton.style.display = 'none';
+            }
+            
+            // Atualizar estatísticas
+            updateStats();
+        }
+
+        // Selecionar opção
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            
+            // Atualizar visual da opção selecionada
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                option.classList.remove('selected');
+                if (index === optionIndex) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // Verificar se a resposta está correta e atualizar contadores
+            const question = questions[currentQuestionIndex];
+            const wasPreviouslyAnswered = userAnswers[currentQuestionIndex] !== null;
+            const wasCorrect = userAnswers[currentQuestionIndex] === question.correct;
+            
+            if (!wasPreviouslyAnswered) {
+                if (wasCorrect) {
+                    correctAnswers++;
+                } else {
+                    incorrectAnswers++;
+                }
+            }
+            
+            // Mostrar explicação
+            showExplanation(currentQuestionIndex);
+            
+            // Atualizar estatísticas
+            updateStats();
+        }
+
+        // Mostrar explicação
+        function showExplanation(index) {
+            const question = questions[index];
+            const userAnswer = userAnswers[index];
+            
+            explanationTextElement.textContent = question.explanation;
+            explanationElement.style.display = 'block';
+            
+            // Destacar resposta correta e incorreta
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, optionIndex) => {
+                option.classList.remove('correct', 'incorrect');
+                
+                if (optionIndex === question.correct) {
+                    option.classList.add('correct');
+                } else if (optionIndex === userAnswer && userAnswer !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+        }
+
+        // Ir para questão anterior
+        function goToPreviousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        // Ir para próxima questão
+        function goToNextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        // Atualizar estatísticas
+        function updateStats() {
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+            correctCountElement.textContent = correctAnswers;
+            incorrectCountElement.textContent = incorrectAnswers;
+            remainingCountElement.textContent = questions.length - (correctAnswers + incorrectAnswers);
+        }
+
+        // Mostrar resultados
+        function showResults() {
+            // Calcular estatísticas por tópico
+            const topicStats = {};
+            questions.forEach((question, index) => {
+                const topic = question.topic;
+                if (!topicStats[topic]) {
+                    topicStats[topic] = { total: 0, correct: 0 };
+                }
+                topicStats[topic].total++;
+                if (userAnswers[index] === question.correct) {
+                    topicStats[topic].correct++;
+                }
+            });
+            
+            // Exibir resultados gerais
+            const percentage = Math.round((correctAnswers / questions.length) * 100);
+            finalCorrectElement.textContent = correctAnswers;
+            percentageElement.textContent = `${percentage}%`;
+            
+            let performanceMessage = '';
+            if (percentage >= 90) {
+                performanceMessage = 'Excelente! Você domina o conteúdo!';
+            } else if (percentage >= 70) {
+                performanceMessage = 'Muito bom! Seu conhecimento é sólido!';
+            } else if (percentage >= 50) {
+                performanceMessage = 'Bom! Continue estudando para melhorar!';
+            } else {
+                performanceMessage = 'Estude mais os conteúdos para melhorar seu desempenho!';
+            }
+            performanceMessageElement.textContent = performanceMessage;
+            
+            // Exibir estatísticas por tópico
+            topicStatsElement.innerHTML = '';
+            for (const topic in topicStats) {
+                const stat = topicStats[topic];
+                const topicPercentage = Math.round((stat.correct / stat.total) * 100);
+                
+                const topicStatElement = document.createElement('div');
+                topicStatElement.className = 'topic-stat';
+                
+                const topicNameElement = document.createElement('div');
+                topicNameElement.className = 'topic-name';
+                topicNameElement.textContent = topic;
+                
+                const topicScoreElement = document.createElement('div');
+                topicScoreElement.className = 'topic-score';
+                topicScoreElement.textContent = `${stat.correct}/${stat.total} (${topicPercentage}%)`;
+                
+                topicStatElement.appendChild(topicNameElement);
+                topicStatElement.appendChild(topicScoreElement);
+                topicStatsElement.appendChild(topicStatElement);
+            }
+            
+            // Mostrar resultados e ocultar questão
+            document.querySelector('.question-container').style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            resultsElement.style.display = 'block';
+        }
+
+        // Reiniciar quiz
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            
+            document.querySelector('.question-container').style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsElement.style.display = 'none';
+            
+            showQuestion(currentQuestionIndex);
+            updateStats();
+        }
+
+        // Inicializar quando a página carregar
+        window.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
